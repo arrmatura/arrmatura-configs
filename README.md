@@ -4,18 +4,20 @@ arrmatura-configs holds the base `tsconfig` and Biome configs that the projects 
 
 ## Use
 
-A project lists it as a devDependency and extends its files through `node_modules`:
+A project lists it as a devDependency and extends its files by package name. Both `tsc` and Biome resolve the name through `node_modules`:
 
 ```jsonc
 // package.json: a lib uses "file:../arrmatura-configs"
 "devDependencies": { "arrmatura-configs": "file://../../libs/arrmatura-configs" }
 
 // tsconfig.json
-"extends": "./node_modules/arrmatura-configs/tsconfig.json"
+"extends": "arrmatura-configs/tsconfig.json"
 
 // biome.json
-"extends": ["./node_modules/arrmatura-configs/biome.base.json"]
+"extends": ["arrmatura-configs/biome.base.json"]
 ```
+
+No `exports` map: an added one must list each file, or both tools stop resolving it.
 
 ## Files
 
