@@ -1,0 +1,14 @@
+{
+  "name": "arrmatura-configs",
+  "version": "1.0.0",
+  "description": "Base tsconfig and Biome configs shared by the projects in ~/Projects",
+  "private": true,
+  "scripts": {
+    "gates": "npm run lint",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "arrmatura-configs",
+  "name": "Arrmatura Configs",
+  "description": "Base tsconfig and Biome configs shared by the projects in ~/Projects",
+  "status": "active",
+  "repoUrl": "https://github.com/arrmatura/arrmatura-configs",
+  "domain": "dev",
+  "symbol": "⚙️",
+  "type": "lib",
+  "startDate": "2026-11-30"
+}

@@ -1,0 +1,32 @@
+# arrmatura-configs
+
+arrmatura-configs holds the base `tsconfig` and Biome configs that the projects in `~/Projects` share. It has no code and no dependencies, so every project, a lib that arrmatura-support depends on included, can list it.
+
+## Use
+
+A project lists it as a devDependency and extends its files through `node_modules`:
+
+```jsonc
+// package.json: a lib uses "file:../arrmatura-configs"
+"devDependencies": { "arrmatura-configs": "file://../../libs/arrmatura-configs" }
+
+// tsconfig.json
+"extends": "./node_modules/arrmatura-configs/tsconfig.json"
+
+// biome.json
+"extends": ["./node_modules/arrmatura-configs/biome.base.json"]
+```
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `tsconfig.json` | Strict ESNext + DOM, bundler resolution, no emit. Projects add `include`, `types` and their own options. |
+| `biome.base.json` | Biome settings every project shares: VCS ignore files, 2-space 120-column format, the house lint rules. A project's `biome.json` lists it in `extends` and keeps only `files.includes`, `overrides` and the rules of its own architecture (`useImportExtensions`, `noRestrictedImports`). Not named `biome.json`: Biome would take it for a second root config. Every project pins `@biomejs/biome` `^2.6.9` locally, so every key must load in that version. |
+| `biome.node-boundary.json` | Opt-in second base: the [Node.js boundary](../arrmatura-support/README.md#nodejs-boundary) as a `noRestrictedImports` rule. A project that imports Node through arrmatura-host lists it after `biome.base.json` in `extends`. An `overrides` entry that sets `noRestrictedImports` replaces it, so that entry repeats the pattern. |
+
+## Gotchas
+
+- Never set `formatter.expand` in `biome.base.json`: an explicit `"auto"` re-wraps every `package.json` npm writes.
+- A key unknown to a project's Biome version breaks that project: check each new key against `^2.6.9`.
+- `biome.json` here is this repo's own lint config, not a shared one.
