@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "Base tsconfig and Biome configs shared by the projects in ~/Projects",
   "private": true,
+  "exports": {
+    ".": {
+      "biome": "./biome-manifest.json"
+    },
+    "./*": "./*"
+  },
   "scripts": {
+    "postinstall": "ln -sfn .. node_modules/arrmatura-configs",
     "gates": "npm run lint",
     "lint": "biome check .",
     "lint:fix": "biome check --write ."

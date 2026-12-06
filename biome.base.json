@@ -42,6 +42,7 @@
       }
     }
   },
+  "plugins": ["arrmatura-configs/functionNamedAfterFile"],
   "assist": {
     "enabled": true,
     "actions": {
